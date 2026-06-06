@@ -1,6 +1,7 @@
-
+# -*- coding: utf-8 -*-
 """
 WaterScenes 数据集训练 YOLOv8 模型
+每次训练结果保存到 runs/train1, train2, train3... 中
 """
 
 from ultralytics import YOLO
@@ -21,11 +22,35 @@ BATCH = 16
 DEVICE = 0
 WORKERS = 4
 
+# 结果保存根目录
+RUNS_DIR = r"D:\111\Sail through waves\runs"
+
+
+def get_next_run_name(base_dir, prefix="train"):
+    """获取下一个可用的目录名，如 train1, train2, train3..."""
+    os.makedirs(base_dir, exist_ok=True)
+    existing = [
+        d for d in os.listdir(base_dir)
+        if d.startswith(prefix) and os.path.isdir(os.path.join(base_dir, d))
+    ]
+    max_num = 0
+    for d in existing:
+        try:
+            num = int(d[len(prefix):])
+            max_num = max(max_num, num)
+        except ValueError:
+            pass
+    return f"{prefix}{max_num + 1}"
+
 
 def train():
+    run_name = get_next_run_name(RUNS_DIR, prefix="train")
+    save_dir = os.path.join(RUNS_DIR, run_name)
+
     print(f"数据配置: {DATA_YAML}")
     print(f"模型: {MODEL_PATH}")
     print(f"训练轮数: {EPOCHS}, 图像尺寸: {IMG_SIZE}, 批次: {BATCH}")
+    print(f"结果保存目录: {save_dir}")
 
     model = YOLO(MODEL_PATH)
 
@@ -39,9 +64,9 @@ def train():
         patience=20,
         save=True,
         save_period=10,
-        project="runs/train",
-        name=f"waterscenes_{MODEL_NAME}",
-        exist_ok=True,
+        project=RUNS_DIR,          # 根目录 D:\...\runs
+        name=run_name,             # train1, train2...
+        exist_ok=False,            # 因为我们是新建的，所以设为 False
         pretrained=True,
         optimizer="auto",
         verbose=True,
