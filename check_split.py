@@ -1,4 +1,4 @@
-# check_split.py
+
 import os
 
 DATA = r"D:\111\Sail through waves\data"

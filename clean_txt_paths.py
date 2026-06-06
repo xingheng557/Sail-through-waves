@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+
 """
 将 train.txt / val.txt / test.txt 中的路径从 ./images/xxx.jpg 转为 images/xxx.jpg
 """

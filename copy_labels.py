@@ -1,4 +1,4 @@
-# copy_labels.py
+
 import os
 import shutil
 

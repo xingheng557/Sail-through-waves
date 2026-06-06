@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 WaterScenes 数据集评估 YOLOv8 模型
 """

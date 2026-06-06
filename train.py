@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+
 """
 WaterScenes 数据集训练 YOLOv8 模型
 """
