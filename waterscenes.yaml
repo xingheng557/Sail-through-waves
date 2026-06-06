@@ -1,0 +1,20 @@
+# WaterScenes 船舶检测数据集配置
+path: D:\111\Sail through waves\data
+
+train: train/images
+val: val/images
+test: test/images
+
+# 类别数
+nc: 8
+
+# 类别名称
+names:
+  0: pedestrian
+  1: pier
+  2: buoy
+  3: sailor
+  4: ship
+  5: boat
+  6: vessel
+  7: kayak
