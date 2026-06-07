@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-WaterScenes 数据集训练 YOLOv8 模型
+WaterScenes 数据集训练 YOLO26 模型
 每次训练结果保存到 runs/train1, train2, train3... 中
 """
 
