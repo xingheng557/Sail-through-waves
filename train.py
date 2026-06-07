@@ -16,12 +16,11 @@ MODEL_PATH = YOLO26_MODEL if os.path.exists(YOLO26_MODEL) else "yolov8s.pt"
 MODEL_NAME = "yolo26n" if os.path.exists(YOLO26_MODEL) else "yolov8s"
 
 # 训练参数
-EPOCHS = 10
+EPOCHS = 100
 IMG_SIZE = 640
 BATCH = 16
 DEVICE = 0
 WORKERS = 4
-
 # 结果保存根目录
 RUNS_DIR = r"D:\111\Sail through waves\runs"
 
