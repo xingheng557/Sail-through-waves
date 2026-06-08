@@ -1,6 +1,6 @@
-
+# -*- coding: utf-8 -*-
 """
-WaterScenes 相机-雷达融合检测脚本
+WaterScenes 相机-雷达融合检测脚本（7类 YOLO26n）
 功能：使用YOLO检测+4D雷达点云投影，为每个检测目标关联雷达深度信息
 """
 
@@ -23,12 +23,11 @@ from WaterScenes.Config import label_color, label_code
 DATA_PATH = r"D:\111\Sail through waves\data"
 IMG_WIDTH, IMG_HEIGHT = 1920, 1080
 
-# YOLO 类别名称 (WaterScenes 数据集)
+# YOLO 类别名称（7类，已移除 vessel）
 CLASS_NAMES = {
     0: "pedestrian", 1: "pier", 2: "buoy", 3: "sailor",
     4: "ship", 5: "boat", 6: "vessel", 7: "kayak"
 }
-
 
 def load_data(frame_id):
     """加载一帧的图像、雷达、标定数据"""
@@ -135,9 +134,8 @@ def visualize(image, detections, uvs, powers, gt_boxes=None, frame_id=""):
         cbar = plt.colorbar(scatter, ax=ax, fraction=0.02, pad=0.02)
         cbar.set_label('RCS (dBsm)', fontsize=10)
 
-    # 绘制检测框
-    colors_det = ['#00FF00', '#FF4444', '#4444FF', '#FFFF00', '#FF00FF', '#00FFFF',
-                  '#FF8800', '#88FF00']
+    # 绘制检测框（7种颜色）
+    colors_det = ['#00FF00', '#FF4444', '#4444FF', '#FFFF00', '#FF00FF', '#00FFFF', '#FF8800']
     for det in detections:
         xmin, ymin, xmax, ymax = det["bbox"]
         cls_id = det["class"]
@@ -182,11 +180,10 @@ def visualize(image, detections, uvs, powers, gt_boxes=None, frame_id=""):
 
 
 def main():
-    # 加载YOLO模型best.pt模型路径（修改这里）
-    ##MODEL_PATH = r"D:\111\my_training\runs\detect\train\weights\best.pt"
     print("加载 YOLO 模型...")
     from ultralytics import YOLO
-    model_path = "yolov8s.pt"  # 使用预训练模型
+    # 使用自己训练的7类YOLO26n最佳模型
+    model_path = r"D:\111\Sail through waves\runs\train1\weights\best.pt"
     model = YOLO(model_path)
     print("模型加载完毕！")
 
