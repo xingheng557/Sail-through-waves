@@ -1,4 +1,3 @@
-# fix_kayak_labels.py
 import os
 
 DATA_ROOT = r"D:\111\Sail through waves\data"

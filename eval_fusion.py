@@ -1,4 +1,3 @@
-# eval_fusion.py
 """
 评估雷达-图像融合模型（7通道输入）
 自动保存结果到 runs/val1, val2, ... 并输出 CSV

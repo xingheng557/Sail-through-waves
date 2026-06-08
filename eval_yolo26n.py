@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 WaterScenes 数据集评估 YOLOv8 模型
 每次评估结果保存到 runs/val1, val2, ... 并输出 CSV 文件

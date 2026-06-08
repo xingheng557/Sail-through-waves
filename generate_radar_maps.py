@@ -1,4 +1,3 @@
-# generate_radar_maps_csv.py
 """
 离线生成雷达特征图（.npy），用于多模态融合训练。
 使用内置 csv 模块读取雷达 CSV，无需 pandas。

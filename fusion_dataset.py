@@ -1,9 +1,7 @@
-# fusion_dataset.py
 import os
 import numpy as np
 import cv2
 from ultralytics.data.dataset import YOLODataset
-
 class FusionDataset(YOLODataset):
     def __init__(self, radar_map_dir, split='train', *args, **kwargs):
         """
