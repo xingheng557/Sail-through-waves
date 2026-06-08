@@ -5,10 +5,7 @@ train: train/images
 val: val/images
 test: test/images
 
-# 类别数
-nc: 8
-
-# 类别名称
+nc: 7
 names:
   0: pedestrian
   1: pier
@@ -16,5 +13,4 @@ names:
   3: sailor
   4: ship
   5: boat
-  6: vessel
-  7: kayak
+  6: kayak
