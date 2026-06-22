@@ -1,1 +1,10 @@
 data/
+__pycache__/
+output/
+runs/
+.venv/
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.pt
